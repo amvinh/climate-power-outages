@@ -81,3 +81,32 @@ To further explore the relationship between outage cause and duration, I grouped
 |---|---:|---:|---:|
 | False | 1499.85 | 195 | 657 |
 | True | 3899.71 | 2464 | 741 |
+
+## Assessment of Missingness
+### NMAR Analysis
+The original dataset contains missing values in several columns. For example, in `OUTAGE.DURATION` there are 58 missing values. I believe this column is NMAR (Not Missing At Random) because the duration of an outage may influence whether or not that information is recorded. An example may be a longer power outage has difficulty documenting the restoration time because of the intense damage to the infrastructure. This can lead to longer outages having a higher chance of having missing data for durations. However, there is not enough information to determine whether the missingness is truly NMAR. More information about the process of recording outage durations, such as whether restoration times were estimated or confirmed, can help explain the missing data, making it MAR (Missing At Random). 
+### Missingness Dependency
+To investigate whether missing values in the `OUTAGE.DURATION` column are related to other variables, I conducted two permutation tests. The first test uses the `CAUSE.CATEGORY` column, and the second uses the `YEAR` column. For both the permutation tests, a significance level of 0.05 was used.
+
+#### Missingness and Cause Category
+***Null Hypothesis:*** The distribution of power outage causes is the same for outages with missing durations and for outages without missing durations.
+
+***Alternative Hypothesis:*** The distribution of power outage causes differs between outages with missing durations and outages without missing durations.
+
+The test statistic used for this permutation test was the Total Variation Distance (TVD) as the `CAUSE.CATEGORY` column contains categorical variables. I ran 10,000 simulations that shuffled the missingness labels and compared the simulated TVDs to the observed TVD. I then calculated the p-value by finding the proportion of simulated TVDs that were the same or more extreme than the observed TVD, yielding a p-value of ~0.001. Since the p-value was less than the significance level, I reject the null hypothesis. There is statistical significant evidence that the distributions between missing and nonmissing outages are different. This suggests that missing outage durations are related to the cause of the power outage, and that the data is not MCAR (Missing Completely At Random). The following graph compares the distribution of outage causes between outages with missing durations and those without missing durations.
+
+<div style="text-align: center; width: 100%;">
+  <iframe
+    src="/climate-power-outages/dist_missing_by_cause"
+    width="900"
+    height="550"
+    style="display: block; margin: 0 auto; border: none; max-width: 100%;">
+  </iframe>
+</div>
+
+#### Missingness ad Year
+***Null Hypothesis:*** The average year is the same for outages with missing durations and outages without missing durations.
+
+***Alternative Hypothesis:*** The average is year is not the same for outages with missing durations and outages without missing durations.
+
+After running the permutation test, simulated differences in means for the year 10,000 times, I calculated the p-value. The proportion of simulated differences that were the same or more extreme than the observed difference (p-value) was ~0.636. Since the p-value was greater than the significance level, I fail to reject the null hypothesis. There is no statistical significant evidence that there is a difference in average year between missing and nonmissing outages. This suggests that missing outage durations are not related to the year they occurred in.
