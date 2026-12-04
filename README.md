@@ -30,6 +30,7 @@ After, I combined the date and time columns, `OUTAGE.START.DATE` and `OUTAGE.STA
 Next, I created two new columns in the DataFrame: `SEVERE.WEATHER` and `DURATION.HOURS`. The first column is a Boolean column which identifies if the outage was caused by severe weather (True) or caused by another factor (False). The second column converts the outage duration from minutes to hours for easier interpretation.
 
 Then, I removed rows with missing, zero, or negative outage durations as they cannot be used to compare positive outage durations and may skew some of the future calculations. Lastly, I also removed any duplicated rows. The resulting DataFrame contains 1,398 rows, and the first few rows displayed below:
+
 |   YEAR |   MONTH | U.S._STATE   | CLIMATE.REGION     | CAUSE.CATEGORY     |   OUTAGE.DURATION | OUTAGE.START        | OUTAGE.RESTORATION   | SEVERE.WEATHER   |   DURATION.HOURS |
 |-------:|--------:|:-------------|:-------------------|:-------------------|------------------:|:--------------------|:---------------------|:-----------------|-----------------:|
 |   2011 |       7 | Minnesota    | East North Central | severe weather     |              3060 | 2011-07-01 17:00:00 | 2011-07-03 20:00:00  | True             |       51         |
