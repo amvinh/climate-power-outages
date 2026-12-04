@@ -39,7 +39,7 @@ Then, I removed rows with missing, zero, or negative outage durations as they ca
 |   2012 |       6 | Minnesota    | East North Central | severe weather     |              2550 | 2012-06-19 04:30:00 | 2012-06-20 23:00:00  | True             |       42.5       |
 |   2015 |       7 | Minnesota    | East North Central | severe weather     |              1740 | 2015-07-18 02:00:00 | 2015-07-19 07:00:00  | True             |       29         |
 
-## Univariate Analysis
+### Univariate Analysis
 This univariate plot shows the distribution of power outage durations. I log-transformed the outage duration data since the data was heavily skewed right. The distribution is easier to visualize with a log scale, allowing viewers to better observe the large range of durations. Most outages had log values between 2 and 4 with a smaller peak at 0, indicating a large number of outages lasted only around a few minutes.
 
 <div style="text-align: center; width: 100%;">
@@ -51,7 +51,7 @@ This univariate plot shows the distribution of power outage durations. I log-tra
   </iframe>
 </div>
 
-## Bivariate Analysis
+### Bivariate Analysis
 The first bivariate plot shows a line graph of outage duration each year for both severe-weather outages and outages caused by other factors. Overtime, the outage durations have decreased for both cause groups. This graph displays how outage duration has changed over time and the trends for both cause groups.
 
 <div style="text-align: center; width: 100%;">
@@ -74,7 +74,7 @@ The second bar chart compares the average duration of power outages caused by se
   </iframe>
 </div>
 
-## Interesting Aggregates
+### Interesting Aggregates
 To further explore the relationship between outage cause and duration, I grouped outages into cause groups and calculated the mean and median duration, as well as the number of outages in each group. This table helps compare the typical outage duration by cause.
 
 | SEVERE.WEATHER | Mean (minutes) | Median (minutes) | Count |
@@ -89,24 +89,89 @@ The original dataset contains missing values in several columns. For example, in
 To investigate whether missing values in the `OUTAGE.DURATION` column are related to other variables, I conducted two permutation tests. The first test uses the `CAUSE.CATEGORY` column, and the second uses the `YEAR` column. For both the permutation tests, a significance level of 0.05 was used.
 
 #### Missingness and Cause Category
-***Null Hypothesis:*** The distribution of power outage causes is the same for outages with missing durations and for outages without missing durations.
+**Null Hypothesis:** The distribution of power outage causes is the same for outages with missing durations and for outages without missing durations.
 
-***Alternative Hypothesis:*** The distribution of power outage causes differs between outages with missing durations and outages without missing durations.
+**Alternative Hypothesis:** The distribution of power outage causes differs between outages with missing durations and outages without missing durations.
 
-The test statistic used for this permutation test was the Total Variation Distance (TVD) as the `CAUSE.CATEGORY` column contains categorical variables. I ran 10,000 simulations that shuffled the missingness labels and compared the simulated TVDs to the observed TVD. I then calculated the p-value by finding the proportion of simulated TVDs that were the same or more extreme than the observed TVD, yielding a p-value of ~0.001. Since the p-value was less than the significance level, I reject the null hypothesis. There is statistical significant evidence that the distributions between missing and nonmissing outages are different. This suggests that missing outage durations are related to the cause of the power outage, and that the data is not MCAR (Missing Completely At Random). The following graph compares the distribution of outage causes between outages with missing durations and those without missing durations.
+The test statistic used for this permutation test was the Total Variation Distance (TVD) as the `CAUSE.CATEGORY` column contains categorical variables. I ran 10,000 simulations that shuffled the missingness labels and compared the simulated TVDs to the observed TVD. The observed TVD was **~0.252**.I then calculated the p-value by finding the proportion of simulated TVDs that were the same or more extreme than the observed TVD, yielding a p-value of **~0.001**. Since the p-value was less than the significance level, I reject the null hypothesis. There is statistical significant evidence that the distributions between missing and nonmissing outages are different. This suggests that missing outage durations are related to the cause of the power outage, and that the data is not MCAR (Missing Completely At Random). The following graph compares the distribution of outage causes between outages with missing durations and those without missing durations.
 
 <div style="text-align: center; width: 100%;">
   <iframe
-    src="/climate-power-outages/dist_missing_by_cause"
+    src="/climate-power-outages/dist_missing_by_cause.html"
     width="900"
     height="550"
     style="display: block; margin: 0 auto; border: none; max-width: 100%;">
   </iframe>
 </div>
 
-#### Missingness ad Year
-***Null Hypothesis:*** The average year is the same for outages with missing durations and outages without missing durations.
+#### Missingness and Year
+**Null Hypothesis:** The average year is the same for outages with missing durations and outages without missing durations.
 
-***Alternative Hypothesis:*** The average is year is not the same for outages with missing durations and outages without missing durations.
+**Alternative Hypothesis:** The average is year is not the same for outages with missing durations and outages without missing durations.
 
-After running the permutation test, simulated differences in means for the year 10,000 times, I calculated the p-value. The proportion of simulated differences that were the same or more extreme than the observed difference (p-value) was ~0.636. Since the p-value was greater than the significance level, I fail to reject the null hypothesis. There is no statistical significant evidence that there is a difference in average year between missing and nonmissing outages. This suggests that missing outage durations are not related to the year they occurred in.
+After running the permutation test, simulated differences in means for the year 10,000 times, I calculated the p-value. The proportion of simulated differences that were the same or more extreme than the observed difference (p-value) was **~0.636**. The observed difference in means was **~0.249**. Since the p-value was greater than the significance level, I fail to reject the null hypothesis. There is no statistical significant evidence that there is a difference in average year between missing and nonmissing outages. This suggests that missing outage durations are not related to the year they occurred in.
+
+## Hypothesis Testing
+To explore my research question, I conducted another permutation test to determine whether power outages caused by severe weather lasted longer on average than outages caused by other factors. Since the power outage durations were heavily skewed, a permutation test allows for comparison of two groups without a normal distribution assumption.
+
+**Null Hypothesis:** The distribution of outage durations is the same for power outages caused by severe weather and outages caused by other factors.
+
+**Alternative Hypothesis:** The outages caused by severe weather have a higher mean duration than outages caused by other factors.
+
+**Test Statistic:** Difference in mean duration (severe weather - other causes)
+
+**Significance Level:** 0.05
+
+I chose difference in means as the test statistic as the research question focuses on average duration between the two types of outages to see if severe-weather outages last longer. I conducted a permutation test by shuffling the cause labels 10,000 and simulating differences in means. Calculating the proportion of simulated mean differences that were the same or more extreme than the observed, the resulting p-value < **0.0001**. The observed difference in mean durations was **~2399.86** minutes (~40 hours). Since the p-value was less than the significance level, I reject the null hypothesis in favor of the alternative hypothesis: there is statistically significant evidence that the outages caused by severe weather last longer on average than outages caused by other factors. However, this does not support causality between severe weather and longer outages.
+
+## Framing a Prediction Problem
+For the prediction section of this project, I wanted to create a model that predicts power outage duration using information about the outage. This is a regression problem as I am predicting a numerical value. The response variable is `OUTAGE.DURATION` which is measured in minutes. The goal of the model is to predict the duration of an outage at the beginning of the outage using information such as the cause, geographic location, climate region, and time of year. A general assumption is that the cause of the outage has already been identified. I chose Root Mean Squared Error (RMSE) as my evaluation metric because it measures the differences between predicted and actual outage durations. RMSE also weighs larger errors more heavily, which is a good metric to ensure that the model doesn't significantly overestimate or underestimate duration times.
+
+## Baseline Model
+For the baseline model, I used multiple linear regression to predict the duration of a power outage. Three features from the original dataset that could impact an outage duration are: 
+- `CAUSE.CATEGORY`: A nominal categorical variable representing the general cause of the outage
+- `CLIMATE.REGION`: A nominal categorical variable representing the climate region where the outage occurred
+- `MONTH`: A numerical variable representing the month in which the outage occurred (1-12 representing January-December)
+The model contains two nominal categorical features and one numerical feature. I used one-hot encoding for the categorical variables as the categories do not have a natural order/hierarchy. Additionally, I used imputation to replace missing categories with the most frequent category. For numerical values, I used imputation to replace the missing data with the median value. Then, I combined the preprocessing steps and linear regression model into a single scikit-learn Pipeline, training the model with 80% of the dataset and evaluating it on the remaining 20% of the data. The baseline model produced the following results:
+
+| Evaluation Metric   |   RMSE (minutes) |
+|:--------------------|-----------------:|
+| Training RMSE       |          5137.35 |
+| Testing RMSE        |          6934.03 |
+
+These RMSE values show the performance of the model on the data it was trained on compared to new data. The RMSE values for training and testing were somewhat similar which means that the model was not overfitting the training data. Overall, the baseline had relatively large prediction errors. This may be because power outage duration can be difficult to predict using only three features and more variables can influence the length of an outage. I would say this provides a somewhat good baseline model for predicting but may be improved by adding more influential features.
+
+## Final Model
+To improve the baseline model, I used a Random Forest Regressor instead of multiple linear regression. This model would be better at predicting more complex relationships between power outage duration and other variables. I added two more features from the original dataset: `U.S._STATE` and `YEAR` for more specific information on location and timing of the outage. Additionally, I engineered two new features:
+- **Summer:** A binary variable indicating whether an outage occurred in the summer (in the months June-August)
+- **Winter:** A binary variable indicating whether an outage occurred in the winter (in the months December-February)
+I chose these features because different there are different weather conditions depending on the season of the year. Additionally, electricity demands and capacity may be different during different seasons. These could impact the duration of a power outage.
+### Hyperparameter Tuning
+I used `GridSearchCV` with 5-fold cross-validation to tune two hyperparameters:
+- `max_depth`: Controls the max depth of each decision tree
+- `min_samples_leaf`: Controls the minimum number of observations required in each leaf
+These particular hyperparameters as they are able to control the complexity of the model and can help minimize overfitting of the training data.
+
+The best hyperparameters were `max_depth = 15` and `min_samples_leaf = 5`.
+
+### Model Performance
+I evaluated the final model using the same and testing observations as the baseline model. The performance can be seen in the table below:
+
+| Evaluation Metric   |   Baseline Model |   Final Model |
+|:--------------------|-----------------:|--------------:|
+| Training RMSE       |          5137.35 |       4460.2  |
+| Testing RMSE        |          6934.03 |       6646.41 |
+
+The final model had a training RMSE of 4,460.2 minutes and testing RMSE of 6,646.41 minutes. Compared to the baseline model, the final model improved its prediction accuracy by around 287.62 minutes (4.15%). However, the training RMSE was much lower than the testing RMSE which indicates some overfitting of the training data. The high testing RMSE of the final model shows that the outage duration may still be difficult to predict even with the added features. However, the model did improve from the baseline.
+
+## Fairness Analysis
+For my fairness analysis, I wanted to determine if my final model predicts duration less accurately for outages caused by severe weather compared to outages caused by other factors. This is relevant to my original research question to determine the accuracy of the model for severe weather outages. 
+
+I divided the testing data into two groups:
+- **Group X:** Outages caused by severe weather
+- **Group Y:** Outages caused by other factors
+
+I used RMSE again as my evaluation metric as it works well for numerical values and penalizes larger errors more heavily.
+
+**Null Hypothesis:** The prediction errors have the same distribution for outages caused by severe weather and outages caused by other factors.
+**Alternative Hypothesis:** The model has a higher RMSE for outages caused by severe weather than outages caused by other factors.
