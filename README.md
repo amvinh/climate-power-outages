@@ -50,6 +50,7 @@ This univariate plot shows the distribution of power outage durations. I log-tra
     style="display: block; margin: 0 auto; border: none; max-width: 100%;">
   </iframe>
 </div>
+
 ## Bivariate Analysis
 The first bivariate plot shows a line graph of outage duration each year for both severe-weather outages and outages caused by other factors. Overtime, the outage durations have decreased for both cause groups. This graph displays how outage duration has changed over time and the trends for both cause groups.
 
