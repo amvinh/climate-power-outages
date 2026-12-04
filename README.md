@@ -41,34 +41,27 @@ Then, I removed rows with missing, zero, or negative outage durations as they ca
 
 ## Univariate Analysis
 This univariate plot shows the distribution of power outage durations. I log-transformed the outage duration data since the data was heavily skewed right. The distribution is easier to visualize with a log scale, allowing viewers to better observe the large range of durations. Most outages had log values between 2 and 4 with a smaller peak at 0, indicating a large number of outages lasted only around a few minutes.
-<div style="display: flex; justify-content: center;">
-  <iframe
-    src="/climate-power-outages/duration_distribution.html"
-    width="900"
-    height="550"
-    style="border: none; max-width: 100%;">
+<div style="width: 100%; overflow: hidden; text-align: center;">
+  <iframe src="/climate-power-outages/duration_distribution.html"
+    width="1200" height="550"
+    style="border: none; width: 1200px; max-width: none; position: relative; left: 50%; transform: translateX(-50%);">
   </iframe>
 </div>
 
-
 ## Bivariate Analysis
 The first bivariate plot shows a line graph of outage duration each year for both severe-weather outages and outages caused by other factors. Overtime, the outage durations have decreased for both cause groups. This graph displays how outage duration has changed over time and the trends for both cause groups.
-<div style="display: flex; justify-content: center;">
-  <iframe
-    src="/climate-power-outages/average_duration_by_year.html"
-    width="900"
-    height="550"
-    style="border: none; max-width: 100%;">
+<div style="width: 100%; overflow: hidden; text-align: center;">
+  <iframe src="/climate-power-outages/average_duration_by_year.html"
+    width="1200" height="550"
+    style="border: none; width: 1200px; max-width: none; position: relative; left: 50%; transform: translateX(-50%);">
   </iframe>
 </div>
 
 The second bar chart compares the average duration of power outages caused by severe weather and outages caused by other factors. This is most relevant to the research question, to determine if the larger average for severe-weather outages is significantly greater than for outages caused by other factors.
-<div style="display: flex; justify-content: center;">
-  <iframe
-    src="/climate-power-outages/average_duration_by_cause.html"
-    width="900"
-    height="550"
-    style="border: none; max-width: 100%;">
+<div style="width: 100%; overflow: hidden; text-align: center;">
+  <iframe src="/climate-power-outages/average_duration_by_cause.html"
+    width="1200" height="550"
+    style="border: none; width: 1200px; max-width: none; position: relative; left: 50%; transform: translateX(-50%);">
   </iframe>
 </div>
 
