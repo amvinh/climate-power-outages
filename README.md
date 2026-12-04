@@ -63,9 +63,11 @@ The second bar chart compares the average duration of power outages caused by se
     style="border: none; max-width: 100%;">
   </iframe>
 </div>
+
 ## Interesting Aggregates
 To further explore the relationship between outage cause and duration, I grouped outages into cause groups and calculated the mean and median duration, as well as the number of outages in each group. This table helps compare the typical outage duration by cause.
-| SEVERE.WEATHER   |    mean |   median |   count |
-|:-----------------|--------:|---------:|--------:|
-| False            | 1499.85 |      195 |     657 |
-| True             | 3899.71 |     2464 |     741 |
+
+| SEVERE.WEATHER | Mean (minutes) | Median (minutes) | Count |
+|---|---:|---:|---:|
+| False | 1499.85 | 195 | 657 |
+| True | 3899.71 | 2464 | 741 |
