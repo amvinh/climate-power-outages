@@ -1,4 +1,5 @@
 # Severe Weather and Power Outage Duration in the United States
+**By: Angelina Vinh
 ## Introduction
 This project analyzes power outage data on major power outages across the United States from 2000 to 2016. An outage is considered a major outage if at least 50,000 customers served in that area are impacted, or the outage caused an unplanned firm load loss of at least 300 MW (Mukherjee et al., 2018). This project explores the relationship between outage cause and outage duration, specifically: **Do power outages caused by severe weather last longer on average than outages caused by other factors?** 
 
@@ -87,7 +88,7 @@ To investigate whether missing values in the `OUTAGE.DURATION` column were relat
 
 **Alternative Hypothesis:** The distribution of power outage causes differs between outages with missing durations and outages without missing durations.
 
-The test statistic used for this permutation test was the Total Variation Distance (TVD) as the `CAUSE.CATEGORY` column contains categorical variables. I ran 10,000 simulations that shuffled the missingness labels and compared the simulated TVDs to the observed TVD. The observed TVD was **~0.252**. I then calculated the p-value by finding the proportion of simulated TVDs that were the same or more extreme than the observed TVD, yielding a p-value of **~0.001**. Since the p-value was less than the significance level, I rejected the null hypothesis. There was statistically significant evidence that the distributions between missing and nonmissing outages are different. This suggested that missing outage durations were related to the cause of the power outage, and that the data were not MCAR (Missing Completely At Random). The following graph compares the distribution of outage causes between outages with missing durations and those without missing durations.
+The test statistic used for this permutation test was the Total Variation Distance (TVD) as the `CAUSE.CATEGORY` column contains categorical variables. I ran 10,000 simulations that shuffled the missingness labels and compared the simulated TVDs to the observed TVD. The observed TVD was **~0.252**. I then calculated the p-value by finding the proportion of simulated TVDs that were the same or more extreme than the observed TVD, yielding a p-value of **~0.0007**. Since the p-value was less than the significance level, I rejected the null hypothesis. There was statistically significant evidence that the distributions between missing and nonmissing outages are different. This suggested that missing outage durations were related to the cause of the power outage, and that the data were not MCAR (Missing Completely At Random). The following graph compares the distribution of outage causes between outages with missing durations and those without missing durations.
 
 <iframe
   src="assets/dist_missing_by_cause.html"
@@ -101,7 +102,7 @@ The test statistic used for this permutation test was the Total Variation Distan
 
 **Alternative Hypothesis:** The average year is different for outages with missing durations and outages without missing durations.
 
-After running the permutation test, simulated differences in means for the year 10,000 times, I calculated the p-value. The proportion of simulated differences that were the same or more extreme than the observed difference (p-value) was **0.6366**. The observed difference in means was **~0.249**. Since the p-value was greater than the significance level, I failed to reject the null hypothesis. There was not enough statistically significant evidence to conclude that the average year differed between outages with missing durations and outages without missing durations. 
+After running the permutation test, simulated differences in means for the year 10,000 times, I calculated the p-value. The proportion of simulated differences that were the same or more extreme than the observed difference (p-value) was **0.6362**. The observed difference in means was **~0.249**. Since the p-value was greater than the significance level, I failed to reject the null hypothesis. There was not enough statistically significant evidence to conclude that the average year differed between outages with missing durations and outages without missing durations. 
 
 ## Hypothesis Testing
 To explore my research question, I conducted another permutation test to determine whether power outages caused by severe weather lasted longer on average than outages caused by other factors. Since the power outage durations were heavily skewed, a permutation test allows for comparison of two groups without a normal distribution assumption.
@@ -180,7 +181,7 @@ I conducted a permutation test by shuffling the severe-weather labels 10,000 tim
 | Severe-weather RMSE (minutes) | 4279.04 |
 | Other-causes RMSE (minutes) | 8220.47 |
 | Observed difference (minutes) | -3941.43 |
-| p-value | 0.8559 |
+| p-value | 0.8541 |
 
 The model had a lower RMSE for outages caused by severe weather than for outages caused by other factors. Since the p-value was greater than the significance level, I failed to reject the null hypothesis. There was not enough statistical evidence to conclude that the model had a higher RMSE for outages caused by severe weather.
 
