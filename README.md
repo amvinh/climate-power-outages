@@ -186,4 +186,4 @@ I conducted a permutation test by shuffling the severe-weather labels 10,000 tim
 The model had a lower RMSE for outages caused by severe weather than for outages caused by other factors. Since the p-value was greater than the significance level, I failed to reject the null hypothesis. There was not enough statistical evidence to conclude that the model had a higher RMSE for outages caused by severe weather.
 
 ## References
-Mukherjee, S., Nateghi, R., & Hastak, M. (2018). Data on major power outage events in the continental U.S. *Data in Brief, 19*, 2079-2083. https://www.sciencedirect.com/science/article/pii/S2352340918307182#metrics
+Mukherjee, S., Nateghi, R., & Hastak, M. (2018). Data on major power outage events in the continental U.S. *Data in Brief, 19*, 2079-2083. https://www.sciencedirect.com/science/article/pii/S2352340918307182#metrics 
