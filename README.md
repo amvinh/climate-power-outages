@@ -1,5 +1,5 @@
 # Severe Weather and Power Outage Duration in the United States
-**By: Angelina Vinh
+**By: Angelina Vinh**
 ## Introduction
 This project analyzes power outage data on major power outages across the United States from 2000 to 2016. An outage is considered a major outage if at least 50,000 customers served in that area are impacted, or the outage caused an unplanned firm load loss of at least 300 MW (Mukherjee et al., 2018). This project explores the relationship between outage cause and outage duration, specifically: **Do power outages caused by severe weather last longer on average than outages caused by other factors?** 
 
