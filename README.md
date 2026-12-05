@@ -42,37 +42,31 @@ Lastly, I removed rows with missing, zero, or negative outage durations as they 
 ### Univariate Analysis
 This univariate plot shows the distribution of power outage durations. I log-transformed the outage duration data since the data was heavily skewed right. The distribution is easier to visualize with a log scale, allowing viewers to better observe the large range of durations. Most outages had log values between 2 and 4 (approximately 100 and 10,000 minutes). There is a smaller peak at 0, indicating a large number of outages lasted only around a minute.
 
-<div style="text-align: center; width: 100%;">
-  <iframe
-    src="/climate-power-outages/duration_distribution.html"
-    width="900"
-    height="550"
-    style="display: block; margin: 0 auto; border: none; max-width: 100%;">
-  </iframe>
-</div>
+<iframe
+  src="assets/duration_distribution.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 ### Bivariate Analysis
 The first bivariate plot shows a line graph of outage duration each year for both severe-weather outages and outages caused by other factors. Average outage durations fluctuated from year to year for both cause groups. This graph displays how average outage duration has varied over time for both groups.
 
-<div style="text-align: center; width: 100%;">
-  <iframe
-    src="/climate-power-outages/average_duration_by_year.html"
-    width="900"
-    height="550"
-    style="display: block; margin: 0 auto; border: none; max-width: 100%;">
-  </iframe>
-</div>
+<iframe
+  src="assets/average_duration_by_year.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 The second bar chart compares the average duration of power outages caused by severe weather and outages caused by other factors. This is most relevant to the research question, to determine if the larger average for severe-weather outages is significantly greater than for outages caused by other factors.
 
-<div style="text-align: center; width: 100%;">
-  <iframe
-    src="/climate-power-outages/average_duration_by_cause.html"
-    width="900"
-    height="550"
-    style="display: block; margin: 0 auto; border: none; max-width: 100%;">
-  </iframe>
-</div>
+<iframe
+  src="assets/average_duration_by_cause.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 ### Interesting Aggregates
 To further explore the relationship between outage cause and duration, I grouped outages into cause groups and calculated the mean and median duration, as well as the number of outages in each group. This table helps compare the typical outage duration by cause.
@@ -95,14 +89,12 @@ To investigate whether missing values in the `OUTAGE.DURATION` column were relat
 
 The test statistic used for this permutation test was the Total Variation Distance (TVD) as the `CAUSE.CATEGORY` column contains categorical variables. I ran 10,000 simulations that shuffled the missingness labels and compared the simulated TVDs to the observed TVD. The observed TVD was **~0.252**. I then calculated the p-value by finding the proportion of simulated TVDs that were the same or more extreme than the observed TVD, yielding a p-value of **~0.001**. Since the p-value was less than the significance level, I rejected the null hypothesis. There was statistically significant evidence that the distributions between missing and nonmissing outages are different. This suggested that missing outage durations were related to the cause of the power outage, and that the data were not MCAR (Missing Completely At Random). The following graph compares the distribution of outage causes between outages with missing durations and those without missing durations.
 
-<div style="text-align: center; width: 100%;">
-  <iframe
-    src="/climate-power-outages/dist_missing_by_cause.html"
-    width="900"
-    height="550"
-    style="display: block; margin: 0 auto; border: none; max-width: 100%;">
-  </iframe>
-</div>
+<iframe
+  src="assets/dist_missing_by_cause.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 #### Missingness and Year
 **Null Hypothesis:** The average year is the same for outages with missing durations and outages without missing durations.
